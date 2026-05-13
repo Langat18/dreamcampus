@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Outfit:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── KSG Brand Design Tokens ─────────────────────────────── */
+:root {
+  --brown:    #7F622C;
+  --brown-dk: #5a4520;
+  --brown-lt: #f7f3ec;
+  --brown-md: #c4a96a;
+  --lime:     #CBD300;
+  --lime-dk:  #8a8c00;
+  --border:   #ddd4bc;
+  --muted:    #9e8a6a;
+  --text:     #2a1f0d;
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Outfit', system-ui, sans-serif;
+  color: var(--text);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Floating label inputs ───────────────────────────────── */
+.fl-group {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.fl-group input,
+.fl-group select,
+.fl-group textarea {
+  width: 100%;
+  padding: 18px 16px 8px;
+  font-size: 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  font-family: 'Outfit', sans-serif;
+  transition: border-color 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.fl-group textarea {
+  padding-top: 22px;
+  resize: vertical;
+  min-height: 100px;
+}
+
+.fl-group input:focus,
+.fl-group select:focus,
+.fl-group textarea:focus {
+  border-color: var(--brown);
+}
+
+.fl-group label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: var(--muted);
+  pointer-events: none;
+  transition: all 0.18s;
+  background: #fff;
+  padding: 0 2px;
+}
+
+.fl-group textarea ~ label {
+  top: 18px;
+  transform: none;
+}
+
+.fl-group input:focus ~ label,
+.fl-group input:not(:placeholder-shown) ~ label,
+.fl-group select:focus ~ label,
+.fl-group textarea:focus ~ label,
+.fl-group textarea:not(:placeholder-shown) ~ label,
+.fl-group.filled label {
+  top: 8px;
+  transform: translateY(0);
+  font-size: 10px;
+  color: var(--brown);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.fl-group .fl-error {
+  font-size: 11px;
+  color: #ef4444;
+  margin-top: 4px;
+  padding-left: 4px;
+}
+
+/* ── KSG pill button ─────────────────────────────────────── */
+.btn-ksg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background: var(--brown);
+  color: #fff;
+  border: none;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  transition: all 0.22s;
+  box-shadow: 0 4px 16px rgba(127,98,44,0.28);
+  letter-spacing: 0.3px;
+  width: 100%;
+  text-decoration: none;
+}
+
+.btn-ksg:hover {
+  background: var(--brown-dk);
+  box-shadow: 0 6px 22px rgba(127,98,44,0.38);
+  transform: translateY(-1px);
+}
+
+.btn-ksg:active  { transform: translateY(0); }
+.btn-ksg:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-ksg-outline {
+  background: transparent;
+  color: var(--brown);
+  border: 1.5px solid var(--border);
+  box-shadow: none;
+}
+
+.btn-ksg-outline:hover {
+  border-color: var(--brown);
+  background: var(--brown-lt);
+  box-shadow: none;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brown-md); }
